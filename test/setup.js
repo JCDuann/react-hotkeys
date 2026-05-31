@@ -39,9 +39,12 @@ function copyProps(src, target) {
 }
 global.window = window;
 global.document = window.document;
-global.navigator = {
-  userAgent: 'node.js',
-};
+Object.defineProperty(global, 'navigator', {
+  configurable: true,
+  value: {
+    userAgent: 'node.js',
+  },
+});
 global.requestAnimationFrame = function (callback) {
   return setTimeout(callback, 0);
 };

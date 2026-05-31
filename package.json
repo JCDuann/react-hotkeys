@@ -22,7 +22,7 @@
     "babel-preset-minify": "^0.5.0",
     "chai": "^4.1.2",
     "chai-enzyme": "^1.0.0-beta.0",
-    "cheerio": "^1.0.0-0",
+    "cheerio": "1.0.0-rc.3",
     "cross-env": "^5.2.0",
     "css-loader": "^2.1.0",
     "enzyme": "^3.3.0",
@@ -41,6 +41,7 @@
     "prompt": "^1.0.0",
     "react": "^16.3.2",
     "react-dom": "^16.7.0",
+    "rimraf": "^2.6.3",
     "rollup": "^1.1.0",
     "rollup-plugin-babel": "^4.3.0",
     "rollup-plugin-license": "^0.7.0",
@@ -53,6 +54,14 @@
   },
   "dependencies": {
     "prop-types": "^15.6.1"
+  },
+  "overrides": {
+    "enzyme": {
+      "cheerio": "1.0.0-rc.3"
+    }
+  },
+  "resolutions": {
+    "cheerio": "1.0.0-rc.3"
   },
   "files": [
     "cjs",
@@ -70,12 +79,14 @@
   },
   "scripts": {
     "lint": "eslint .",
+    "test": "npm run tests",
     "tests": "mocha",
     "watch-tests": "mocha --watch",
-    "prepublish": "npm run build-cjs && npm run build-es && npm run build-umd",
-    "build-cjs": "rm -rf cjs && npm run build-development && npm run build-production",
-    "build-es": "rm -rf es && npm run build-es-development && npm run build-es-production",
-    "build-umd": "rm -rf umd && npm run build-umd-development && npm run build-umd-production",
+    "build": "npm run build-cjs && npm run build-es && npm run build-umd",
+    "prepublishOnly": "npm run build",
+    "build-cjs": "rimraf cjs && npm run build-development && npm run build-production",
+    "build-es": "rimraf es && npm run build-es-development && npm run build-es-production",
+    "build-umd": "rimraf umd && npm run build-umd-development && npm run build-umd-production",
     "build-development": "cross-env BABEL_ENV=development NODE_ENV=development babel src -d cjs",
     "build-es-development": "cross-env BABEL_ENV=es-development NODE_ENV=development babel src -d es",
     "build-umd-development": "cross-env BABEL_ENV=umd-development NODE_ENV=development rollup --format umd --name ReactHotkeys -c --file umd/react-hotkeys.js",
